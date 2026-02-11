@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Pregunta Más Importante 💘</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#1a1030;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.7);
+      --accent:#ff4d88;
+      --accent2:#7c4dff;
+      --good:#39d98a;
+      --warn:#ffd166;
+      --bad:#ff5c5c;
+      --shadow: 0 22px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background: radial-gradient(1200px 900px at 20% 10%, #2b1b5e 0%, transparent 55%),
+                  radial-gradient(900px 700px at 80% 20%, #5e1b3c 0%, transparent 60%),
+                  linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 22px 16px 64px;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      user-select:none;
+    }
+    .logo{
+      width: 44px; height:44px;
+      display:grid; place-items:center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,77,136,.9), rgba(124,77,255,.9));
+      box-shadow: 0 16px 40px rgba(255,77,136,.18);
+      font-size: 22px;
+    }
+    .title{
+      line-height: 1.1;
+    }
+    .title b{font-size: 16px; letter-spacing:.2px}
+    .title small{display:block; color: var(--muted); font-size: 12px; margin-top:4px}
+    .pill{
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      font-size: 12px;
+      backdrop-filter: blur(10px);
+      display:flex; align-items:center; gap:8px;
+    }
+    .pill code{font-family: var(--mono); color: rgba(255,255,255,.85)}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card .inner{
+      padding: 18px;
+    }
+    .card h2{
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .card p{
+      margin: 0 0 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .progress{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .dot{
+      width: 12px; height:12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .dot.on{background: linear-gradient(135deg, var(--accent), var(--accent2));}
+
+    .btnrow{display:flex; gap:10px; flex-wrap:wrap; margin-top: 12px;}
+    button{
+      cursor:pointer;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 650;
+      letter-spacing:.2px;
+      background: rgba(255,255,255,.12);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.14);
+      transition: transform .08s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+      user-select:none;
+    }
+    button:hover{transform: translateY(-1px); background: rgba(255,255,255,.16);}
+    button:active{transform: translateY(0px) scale(.99);}
+
+    .primary{
+      background: linear-gradient(135deg, rgba(255,77,136,.95), rgba(124,77,255,.95));
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 14px 30px rgba(255,77,136,.18);
+    }
+    .good{
+      background: rgba(57,217,138,.18);
+      border-color: rgba(57,217,138,.35);
+    }
+    .warn{
+      background: rgba(255,209,102,.16);
+      border-color: rgba(255,209,102,.35);
+    }
+    .bad{
+      background: rgba(255,92,92,.15);
+      border-color: rgba(255,92,92,.35);
+    }
+
+    .divider{
+      height:1px;
+      background: rgba(255,255,255,.10);
+      margin: 14px 0;
+    }
+
+    .scene{display:none;}
+    .scene.on{display:block; animation: pop .22s ease;}
+    @keyframes pop{from{transform: translateY(6px); opacity:.7} to{transform: translateY(0); opacity:1}}
+
+    /* Puzzle pieces */
+    .tiles{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (min-width: 740px){
+      .tiles{ grid-template-columns: repeat(4, 1fr); }
+    }
+    .tile{
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.10);
+      border: 1px dashed rgba(255,255,255,.22);
+      min-height: 48px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-weight:700;
+      line-height:1.2;
+    }
+    .tile.dragging{opacity:.6; transform: scale(.98)}
+
+    .hint{
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+      margin-top: 10px;
+    }
+
+    /* Inputs */
+    .field{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top: 8px;
+    }
+    input[type="text"]{
+      flex:1;
+      min-width: 240px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.16);
+      color: var(--text);
+      outline:none;
+      font-family: var(--mono);
+    }
+
+    /* Side panel */
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap: 16px;
+    }
+    .mini{
+      background: var(--card2);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.30);
+    }
+    .mini h3{margin:0 0 8px; font-size: 15px}
+    .mini ul{margin:0; padding-left:18px; color: var(--muted); font-size: 13px; line-height:1.55}
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.14);
+      font-size: 12px;
+      color: rgba(255,255,255,.82);
+      margin-top: 10px;
+    }
+
+    /* Final question area */
+    .finalBox{
+      position:relative;
+      min-height: 190px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 14px;
+      overflow:hidden;
+    }
+    .finalBtns{
+      display:flex;
+      gap: 12px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+      position:relative;
+      min-height: 70px;
+    }
+    /* NO más llamativo (para que caiga) */
+    #noBtn{
+      background: linear-gradient(135deg, rgba(255,92,92,.22), rgba(255,209,102,.18));
+      border-color: rgba(255,92,92,.55);
+      box-shadow: 0 14px 30px rgba(255,92,92,.18);
+      transform: scale(1.06);
+    }
+    #noBtn:hover{ transform: scale(1.08) translateY(-1px); }
+
+    /* Confetti canvas */
+    #confetti{
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      z-index: 999;
+      display:none;
+    }
+
+    footer{
+      margin-top: 18px;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+      text-align:center;
+    }
+    a{color: rgba(255,255,255,.85)}
+
+    /* My styles */
+    .full-width{grid-column: 1 / -1;}
+    .section-title{
+      padding: 10px 6px 0;
+      text-align: center;
+    }
+    .section-title h3{
+      margin: 0;
+      font-size: 16px;
+    }
+    .section-title p{
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">💘</div>
+      <div class="title">
+        <b>Escape Room del Amor</b>
+        <small>Una mini aventura con puzzles… y una pregunta importante.</small>
+      </div>
+    </div>
+    <div class="pill">
+      <span>Objetivo:</span>
+      <code id="goal">Encontrar la respuesta correcta 💖</code>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <!-- HOW TO PLAY -->
+    <div class="side full-width">
+      <div class="mini">
+        <h3>Cómo se juega</h3>
+        <ul>
+          <li>Avanzas superando mini retos.</li>
+          <li>Hay pistas suaves (no es examen 😅).</li>
+          <li>El final tiene una sorpresa romántica.</li>
+        </ul>
+        <div class="badge">📅 Fecha objetivo: <b>&nbsp;14 Feb 2026</b></div>
+      </div>
+    </div>
+
+    <!-- TITLE SEPARATOR -->
+    <div class="section-title full-width">
+      <h3>🎮 Escape Room del Amor 🎮</h3>
+      <p>Completa los niveles para llegar a la pregunta final 💘</p>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="card full-width">
+      <div class="inner">
+        <h2 id="sceneTitle">Nivel 1 — El inicio</h2>
+        <p id="sceneDesc">Antes de llegar al final… necesitamos una combinación perfecta: risas + cariño + tú. ¿Lista? 😌</p>
+
+        <!-- 11 dots -->
+        <div class="progress" aria-label="Progreso">
+          <div class="dot on" id="d1"></div>
+          <div class="dot" id="d2"></div>
+          <div class="dot" id="d3"></div>
+          <div class="dot" id="d4"></div>
+          <div class="dot" id="d5"></div>
+          <div class="dot" id="d6"></div>
+          <div class="dot" id="d7"></div>
+          <div class="dot" id="d8"></div>
+          <div class="dot" id="d9"></div>
+          <div class="dot" id="d10"></div>
+          <div class="dot" id="d11"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SCENE 1 -->
+        <div class="scene on" id="s1">
+          <p><b>Nivel 1:</b> ¿Qué día nos hicimos novios oficialmente?</p>
+          <div class="btnrow">
+            <button class="warn" data-pick="s1a">18 de enero de 2016</button>
+            <button class="warn" data-pick="s1ok">18 de diciembre de 2015</button>
+            <button class="warn" data-pick="s1b">15 de diciembre de 2015</button>
+            <button class="warn" data-pick="s1c">29 de diciembre de 2015</button>
+          </div>
+          <p class="hint" id="s1hint">Pista: ese día quedó guardado en el corazón 😌</p>
+        </div>
+
+        <!-- SCENE 2 -->
+        <div class="scene" id="s2">
+          <p><b>Nivel 2:</b> ¿Cómo se llamaba nuestro cuento de amor? 👑⛓️</p>
+          <div class="field">
+            <input id="s2input" type="text" placeholder="Escribe el nombre del cuento..." />
+            <button class="primary" id="s2check">Probar</button>
+          </div>
+          <p class="hint" id="s2hint">Pista: éramos los protagonistas 😌</p>
+        </div>
+
+        <!-- SCENE 3 -->
+        <div class="scene" id="s3">
+          <p><b>Nivel 3:</b> ¿Quién dijo “Te amo” primero? 💗</p>
+          <div class="btnrow">
+            <button class="warn" data-pick="s3ok">Yo (Fabian)</button>
+            <button class="warn" data-pick="s3a">Tú (María)</button>
+            <button class="warn" data-pick="s3b">Los dos al mismo tiempo</button>
+            <button class="warn" data-pick="s3c">Nadie… se notaba 😏</button>
+          </div>
+          <p class="hint" id="s3hint"></p>
+        </div>
+
+        <!-- SCENE 4 -->
+        <div class="scene" id="s4">
+          <p><b>Nivel 4:</b> ¿Cuál es nuestra canción? 🎶</p>
+          <div class="field">
+            <input id="s4input" type="text" placeholder='Ej: "La macarena"' />
+            <button class="primary" id="s4check">Probar</button>
+          </div>
+          <p class="hint" id="s4hint">Pista: Te la dediqué 😌</p>
+        </div>
+
+        <!-- SCENE 5 -->
+        <div class="scene" id="s5">
+          <p><b>Nivel 5:</b> Si el mundo se pone difícil… nuestro lugar seguro es:</p>
+          <div class="btnrow">
+            <button class="warn" data-pick="s5a">La casa</button>
+            <button class="warn" data-pick="s5b">Venezuela</button>
+            <button class="warn" data-pick="s5ok">Donde estemos juntos</button>
+            <button class="warn" data-pick="s5c">Chile</button>
+          </div>
+          <p class="hint" id="s5hint">Pista: “No la necesitas es muy fácil” 💗</p>
+        </div>
+
+        <!-- SCENE 6 -->
+        <div class="scene" id="s6">
+          <p><b>Adivina, adivinador…</b></p>
+          <p class="hint" style="font-family:var(--mono)">
+            Había un pollito, levantó una pata, levantó la otra… ¿y qué pasó? 😊
+          </p>
+          <div class="btnrow">
+            <button class="warn" data-pick="s6a">¡Se cayó! 😄</button>
+            <button class="warn" data-pick="s6b">¡Voló, porque era Súper Pollito! 😄</button>
+          </div>
+          <p class="hint" id="s6hint">Spoiler: aquí siempre pierdes 😈</p>
+          <div class="btnrow">
+            <button class="primary" id="s6next" style="display:none;">Ok pues… siguiente ➜</button>
+          </div>
+        </div>
+
+        <!-- SCENE 7 (drag & drop 4 pieces) -->
+        <div class="scene" id="s7">
+          <p><b>Nivel 7:</b> Arma la frase correctamente (arrastra las piezas). 💗</p>
+          <div class="tiles" id="tiles7">
+              <div class="tile" draggable="true" data-order="2">cuando estoy contigo</div>
+              <div class="tile" draggable="true" data-order="4">difíciles 💗</div>
+              <div class="tile" draggable="true" data-order="1">mi lugar favorito es</div>
+              <div class="tile" draggable="true" data-order="3">hasta en días</div>
+          </div>
+          <p class="hint" id="s7hint">Objetivo: <span style="font-family:var(--mono)">1 → 2 → 3 → 4</span></p>
+          <div class="btnrow">
+            <button class="primary" id="s7btn" disabled style="opacity:.6">Listo, siguiente ➜</button>
+          </div>
+        </div>
+
+        <!-- SCENE 8 -->
+        <div class="scene" id="s8">
+          <p><b>Nivel 8:</b> ¿Qué es lo que siempre intento hacer cuando tú estás molesta? 😅</p>
+          <div class="btnrow">
+            <button class="warn" data-pick="s8ok">Hacerte reír</button>
+            <button class="warn" data-pick="s8a">Dejarte sola</button>
+            <button class="warn" data-pick="s8b">Cambiar el tema</button>
+            <button class="warn" data-pick="s8c">Dormirme</button>
+          </div>
+          <p class="hint" id="s8hint"></p>
+        </div>
+
+        <!-- SCENE 9 -->
+        <div class="scene" id="s9">
+          <p><b>Nivel 9:</b> Código secreto 🔐</p>
+          <p class="hint">Escribe una palabra que defina lo que somos.</p>
+          <div class="field">
+            <input id="s9input" type="text" placeholder="Escribe una palabra..." />
+            <button class="primary" id="s9check">Probar</button>
+          </div>
+          <p class="hint" id="s9hint">Pista: creo que no necesitas pista 😅</p>
+        </div>
+
+        <!-- SCENE 10 -->
+        <div class="scene" id="s10">
+          <p><b>Nivel 10:</b> Si yo pudiera elegir mil veces… ¿qué elegiría siempre?</p>
+          <div class="btnrow">
+            <button class="warn" data-pick="s10a">Un día con Messi ✅</button>
+            <button class="warn" data-pick="s10b">Una caimana con Messi ✅</button>
+            <button class="warn" data-pick="s10c">Una selfie con Messi ✅</button>
+            <button class="warn" data-pick="s10ok">A ti</button>
+          </div>
+          <p class="hint" id="s10hint"></p>
+        </div>
+
+        <!-- SCENE 11 (FINAL) -->
+        <div class="scene" id="s11">
+          <div class="finalBox">
+            <h2 style="margin:0 0 8px;font-size:18px;">Nivel final — La pregunta 💖</h2>
+            <p style="margin:0;color:var(--muted);line-height:1.55">
+              Ok, llegaste. Esto no es un juego ya… bueno sí, pero con intención bonita 😌<br>
+              <b>¿Quieres ser mi San Valentín este 14 de febrero de 2026?</b>
+            </p>
+
+            <div class="finalBtns" id="finalBtns">
+              <button class="primary" id="yesBtn">Sí, obvio 💘</button>
+              <button class="bad" id="noBtn">NO (toca aquí) 😈</button>
+            </div>
+
+            <p class="hint" id="noHint" style="margin-top:10px;"></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Hecho con amor 💗. De Fabian para Maria 💗.
+  </footer>
+</div>
+
+<script>
+  // =========================
+  // PERSONALIZA AQUÍ
+  // =========================
+  const PERSONALIZA = {
+    nombreElla: "Gordita 💗",
+    tuNombre: "Fabian",
+    fecha: "14 de febrero de 2026"
+  };
+
+  // Scenes management
+  const sceneIds = ["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11"];
+  const scenes = sceneIds.map(id => document.getElementById(id));
+  const dots = Array.from({length: 11}, (_,i)=> document.getElementById("d"+(i+1)));
+  const sceneTitle = document.getElementById("sceneTitle");
+  const sceneDesc  = document.getElementById("sceneDesc");
+  const goal = document.getElementById("goal");
+
+  let current = 0;
+
+  const titles = [
+    "Nivel 1 — La fecha",
+    "Nivel 2 — Nuestro cuento",
+    "Nivel 3 — Te amo",
+    "Nivel 4 — Nuestra canción",
+    "Nivel 5 — Lugar seguro",
+    "Nivel 6 — Adivina",
+    "Nivel 7 — Arma la frase",
+    "Nivel 8 — Cuando estás molesta",
+    "Nivel 9 — Código secreto",
+    "Nivel 10 — La elección",
+    "Nivel final — La pregunta"
+  ];
+
+  const descs = [
+    `Ok ${PERSONALIZA.nombreElla}… fácil: esto lo tienes que saber 😌`,
+    `${PERSONALIZA.nombreElla}… Si no recuerdas nuestro cuento me dolera justo en el cora 😌`,
+    "Aquí no hay duda… pero igual pregunto 😏",
+    "Esta es de las que pega en el corazón.",
+    "Esta es muuuy fácil 😅",
+    "Este nivel es trampa. Con cariño 😈",
+    "Ordena y desbloquea el siguiente.",
+    "Cuál es mi táctica favorita? 😂",
+    "Una palabra y se abre la puerta.",
+    "La respuesta más obvia del universo 😌",
+    "Ok… aquí viene lo importante 💖"
+  ];
+
+  function setScene(i){
+    current = i;
+    scenes.forEach((s,idx)=> s.classList.toggle("on", idx===i));
+    dots.forEach((d,idx)=> d.classList.toggle("on", idx<=i));
+    sceneTitle.textContent = titles[i];
+    sceneDesc.textContent  = descs[i];
+    goal.textContent = i < 10 ? "Encontrar la respuesta correcta 💖" : "Tomar la decisión más importante 💖";
+  }
+
+  function normalize(s){
+    return (s||"")
+      .trim()
+      .toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"") // remove accents
+      .replace(/[—–-]/g," ") // unify dashes
+      .replace(/\s+/g," ");  // normalize spaces
+  }
+
+  function nextScene(){
+    setScene(Math.min(current + 1, scenes.length - 1));
+  }
+
+  // -------------------------
+  // Nivel 1 (buttons)
+  // -------------------------
+  document.querySelectorAll('[data-pick^="s1"]').forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const pick = btn.getAttribute("data-pick");
+      const hint = document.getElementById("s1hint");
+      if(pick === "s1ok"){
+        btn.classList.remove("warn");
+        btn.classList.add("good");
+        hint.textContent = "SÍÍ 😌. 18 de diciembre de 2015… grabado.";
+        hint.style.color = "rgba(57,217,138,.92)";
+        setTimeout(nextScene, 2500);
+      } else {
+        hint.textContent = "Mmm… no mi amor 😅 intenta otra vez.";
+        hint.style.color = "rgba(255,209,102,.92)";
+      }
+    });
+  });
+
+  // -------------------------
+  // Nivel 2 (input) cuento
+  // -------------------------
+  const s2input = document.getElementById("s2input");
+  const s2check = document.getElementById("s2check");
+  const s2hint  = document.getElementById("s2hint");
+
+  s2check.addEventListener("click", ()=>{
+    const ans = normalize(s2input.value);
+    const ok = [
+      "la princesa y el esclavo",
+      "princesa y el esclavo",
+      "la princesa y esclavo",
+      "princesa y esclavo"
+    ].includes(ans);
+    if(ok){
+      s2hint.textContent = "Correcto 😌. Ese es nuestro cuento.";
+      s2hint.style.color = "rgba(57,217,138,.92)";
+      setTimeout(nextScene, 2500);
+    } else {
+      s2hint.textContent = "Piensa… Hay otra pista en la pregunta👀";
+      s2hint.style.color = "rgba(255,209,102,.92)";
+    }
+  });
+  s2input.addEventListener("keydown", (e)=>{ if(e.key==="Enter") s2check.click(); });
+
+  // -------------------------
+  // Nivel 3 (buttons)
+  // -------------------------
+  document.querySelectorAll('[data-pick^="s3"]').forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const pick = btn.getAttribute("data-pick");
+      const hint = document.getElementById("s3hint");
+      if(pick === "s3ok"){
+        btn.classList.remove("warn");
+        btn.classList.add("good");
+        hint.textContent = "Obvio 😌. Yo fui el primero 💗";
+        hint.style.color = "rgba(57,217,138,.92)";
+        setTimeout(nextScene, 2500);
+      } else {
+        hint.textContent = "Ajá… tú queriendo cambiar la historia 😏 intenta otra.";
+        hint.style.color = "rgba(255,209,102,.92)";
+      }
+    });
+  });
+
+  // -------------------------
+  // Nivel 4 (input) canción
+  // -------------------------
+  const s4input = document.getElementById("s4input");
+  const s4check = document.getElementById("s4check");
+  const s4hint  = document.getElementById("s4hint");
+
+  s4check.addEventListener("click", ()=>{
+    const ans = normalize(s4input.value);
+    const hasTitle = ans.includes("aunque sea poco");
+    const hasArtist = ans.includes("voz veis") || ans.includes("vozveis");
+    const ok = hasTitle && (hasArtist || ans === "aunque sea poco");
+    if(ok){
+      s4hint.textContent = "SÍ 💘. Aunque sea poco — Voz Veis.";
+      s4hint.style.color = "rgba(57,217,138,.92)";
+      setTimeout(nextScene, 2500);
+    } else {
+      s4hint.textContent = "Mmm… no 😅 escribe el título.";
+      s4hint.style.color = "rgba(255,209,102,.92)";
+    }
+  });
+  s4input.addEventListener("keydown", (e)=>{ if(e.key==="Enter") s4check.click(); });
+
+  // -------------------------
+  // Nivel 5 (buttons con pista)
+  // -------------------------
+  document.querySelectorAll('[data-pick^="s5"]').forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const pick = btn.getAttribute("data-pick");
+      const hint = document.getElementById("s5hint");
+      if(pick === "s5ok"){
+        btn.classList.remove("warn");
+        btn.classList.add("good");
+        hint.textContent = "Exacto 💗. Donde estemos juntos.";
+        hint.style.color = "rgba(57,217,138,.92)";
+        setTimeout(nextScene, 2500);
+      } else {
+        hint.textContent = "Nop 😅 lee la pista.";
+        hint.style.color = "rgba(255,209,102,.92)";
+      }
+    });
+  });
+
+  // -------------------------
+  // Nivel 6 (troll)
+  // -------------------------
+  const s6hint = document.getElementById("s6hint");
+  const s6next = document.getElementById("s6next");
+
+  function s6Lose(){
+    s6hint.textContent = "Te equivocaste 😌… era la otra 😂";
+    s6hint.style.color = "rgba(255,209,102,.92)";
+    s6next.style.display = "inline-block";
+  }
+  document.querySelectorAll('[data-pick^="s6"]').forEach(btn=>{
+    btn.addEventListener("click", s6Lose);
+  });
+  s6next.addEventListener("click", nextScene);
+
+  // -------------------------
+  // Nivel 7 (drag & drop 4 piezas)
+  // -------------------------
+  const tiles7 = document.getElementById("tiles7");
+  const s7btn = document.getElementById("s7btn");
+  const s7hint = document.getElementById("s7hint");
+  let dragEl = null;
+
+  function getOrder7(){
+    return Array.from(tiles7.children).map(el => el.getAttribute("data-order")).join("");
+  }
+  function checkPuzzle7(){
+    const ok = getOrder7() === "1234";
+    s7btn.disabled = !ok;
+    s7btn.style.opacity = ok ? "1" : ".6";
+    s7hint.textContent = ok
+      ? "Perfecto 💗. Frase armada… siguiente."
+      : "Objetivo: 1 → 2 → 3 → 4";
+    s7hint.style.color = ok ? "rgba(57,217,138,.92)" : "rgba(255,255,255,.75)";
+  }
+
+  tiles7.addEventListener("dragstart", (e)=>{
+    const t = e.target.closest(".tile");
+    if(!t) return;
+    dragEl = t;
+    t.classList.add("dragging");
+    e.dataTransfer.effectAllowed = "move";
+  });
+  tiles7.addEventListener("dragend", (e)=>{
+    const t = e.target.closest(".tile");
+    if(t) t.classList.remove("dragging");
+    dragEl = null;
+  });
+  tiles7.addEventListener("dragover", (e)=>{
+    e.preventDefault();
+    const over = e.target.closest(".tile");
+    if(!over || over === dragEl) return;
+
+    const children = Array.from(tiles7.children);
+    const dragIndex = children.indexOf(dragEl);
+    const overIndex = children.indexOf(over);
+
+    if(dragIndex < overIndex){
+      tiles7.insertBefore(dragEl, over.nextSibling);
+    } else {
+      tiles7.insertBefore(dragEl, over);
+    }
+  });
+  tiles7.addEventListener("drop", (e)=>{
+    e.preventDefault();
+    checkPuzzle7();
+  });
+
+  s7btn.addEventListener("click", nextScene);
+
+  // -------------------------
+  // Nivel 8 (buttons)
+  // -------------------------
+  document.querySelectorAll('[data-pick^="s8"]').forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const pick = btn.getAttribute("data-pick");
+      const hint = document.getElementById("s8hint");
+      if(pick === "s8ok"){
+        btn.classList.remove("warn");
+        btn.classList.add("good");
+        hint.textContent = "Correcto 😌. Esa es mi misión: sacarte una sonrisa.";
+        hint.style.color = "rgba(57,217,138,.92)";
+        setTimeout(nextScene, 2500);
+      } else {
+        hint.textContent = "Nooo 😅 intenta otra.";
+        hint.style.color = "rgba(255,209,102,.92)";
+      }
+    });
+  });
+
+  // -------------------------
+  // Nivel 9 (input múltiples válidas)
+  // -------------------------
+  const s9input = document.getElementById("s9input");
+  const s9check = document.getElementById("s9check");
+  const s9hint  = document.getElementById("s9hint");
+
+  s9check.addEventListener("click", ()=>{
+    const ans = normalize(s9input.value);
+    const accepted = ["amor","equipo","familia","complicidad","nosotros"];
+    if(accepted.includes(ans)){
+      s9hint.textContent = "Correcto 💗. Puerta abierta…";
+      s9hint.style.color = "rgba(57,217,138,.92)";
+      setTimeout(nextScene, 2500);
+    } else {
+      s9hint.textContent = "Mmm… casi 😅";
+      s9hint.style.color = "rgba(255,209,102,.92)";
+    }
+  });
+  s9input.addEventListener("keydown", (e)=>{ if(e.key==="Enter") s9check.click(); });
+
+  // -------------------------
+  // Nivel 10 (buttons)
+  // -------------------------
+  document.querySelectorAll('[data-pick^="s10"]').forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const pick = btn.getAttribute("data-pick");
+      const hint = document.getElementById("s10hint");
+      if(pick === "s10ok"){
+        btn.classList.remove("warn");
+        btn.classList.add("good");
+        hint.textContent = "Obvio 💘. Siempre a ti.";
+        hint.style.color = "rgba(57,217,138,.92)";
+        setTimeout(nextScene, 2500);
+      } else {
+        hint.textContent = "Amo a Messi, pero esta no es la opción correcta 😅.";
+        hint.style.color = "rgba(255,209,102,.92)";
+      }
+    });
+  });
+
+  // -------------------------
+  // Nivel 11 final
+  // -------------------------
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn  = document.getElementById("noBtn");
+  const noHint = document.getElementById("noHint");
+  const finalBtns = document.getElementById("finalBtns");
+
+  const funnyNoLines = [
+    "¿De verdad ibas a tocar ese botón? 😂",
+    "Esa opción está en mantenimiento 😌",
+    "Error 404: 'No' no existe 💘",
+    "Tu corazón dijo: ‘SÍ’ (yo lo escuché) 😏",
+    "Buen intento… pero nop 😈",
+    "Ajá… sí… pero no 😌",
+    "Intenta otra vez 😅"
+  ];
+  let noCount = 0;
+
+  function moveNoButton(){
+    const box = finalBtns.getBoundingClientRect();
+    const btn = noBtn.getBoundingClientRect();
+
+    const maxX = Math.max(10, box.width - btn.width - 10);
+    const maxY = 55;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top  = y + "px";
+  }
+
+  function teaseNo(){
+    noCount++;
+    noHint.textContent = funnyNoLines[(noCount-1) % funnyNoLines.length];
+
+    if(noCount <= 7){
+      moveNoButton();
+      const labels = [
+        "NO (toca aquí) 😈",
+        "NO (segura?) 🙃",
+        "NO (epa) 😅",
+        "NO (casi) 😏",
+        "NO (nop) 😌",
+        "NO (intenta) 😂",
+        "NO (otra vez) 😈",
+        "NO (ya basta) 😅"
+      ];
+      noBtn.textContent = labels[Math.min(noCount, labels.length-1)];
+    } else {
+      // después de varios intentos, se rinde
+      noBtn.classList.remove("bad");
+      noBtn.classList.add("warn");
+      noBtn.textContent = "Ok ok… Sí pues 💘";
+    }
+  }
+
+  noBtn.addEventListener("mouseenter", teaseNo);
+  noBtn.addEventListener("click", (e)=>{
+    e.preventDefault();
+    if(noCount >= 7){
+      yesBtn.click();
+      return;
+    }
+    teaseNo();
+  });
+
+  // Confetti (simple)
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  let confetti = [];
+  let confettiOn = false;
+
+  function resizeCanvas(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  function spawnConfetti(){
+    confetti = Array.from({length: 180}).map(()=>({
+      x: Math.random()*canvas.width,
+      y: -20 - Math.random()*canvas.height*0.5,
+      r: 2 + Math.random()*4,
+      vy: 1.5 + Math.random()*4,
+      vx: -1.2 + Math.random()*2.4,
+      rot: Math.random()*Math.PI*2,
+      vr: -0.1 + Math.random()*0.2,
+      a: 0.85 + Math.random()*0.15
+    }));
+  }
+
+  function roundRect(c, x,y,w,h,r){
+    c.beginPath();
+    c.moveTo(x+r, y);
+    c.arcTo(x+w, y, x+w, y+h, r);
+    c.arcTo(x+w, y+h, x, y+h, r);
+    c.arcTo(x, y+h, x, y, r);
+    c.arcTo(x, y, x+w, y, r);
+    c.closePath();
+  }
+
+  function confettiFrame(){
+    if(!confettiOn) return;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    confetti.forEach(p=>{
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      if(p.y > canvas.height + 30) p.y = -30;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = p.a;
+
+      const grad = ctx.createLinearGradient(-p.r, -p.r, p.r, p.r);
+      grad.addColorStop(0, "rgba(255,77,136,.95)");
+      grad.addColorStop(1, "rgba(124,77,255,.95)");
+      ctx.fillStyle = grad;
+
+      const w = p.r*2.2, h = p.r*1.2;
+      roundRect(ctx, -w/2, -h/2, w, h, 3);
+      ctx.fill();
+
+      ctx.restore();
+    });
+
+    requestAnimationFrame(confettiFrame);
+  }
+
+  function startConfetti(){
+    confettiOn = true;
+    canvas.style.display = "block";
+    spawnConfetti();
+    confettiFrame();
+    setTimeout(()=> {
+      confettiOn = false;
+      canvas.style.display = "none";
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }, 2800);
+  }
+
+  yesBtn.addEventListener("click", ()=>{
+    startConfetti();
+
+    const finalText = `
+      ${PERSONALIZA.nombreElla}, gracias por jugar 💗<br><br>
+      <b>Respuesta registrada:</b> <span style="color:rgba(57,217,138,.95)">SÍ 💘</span><br><br>
+      ${PERSONALIZA.tuNombre} te invita oficialmente a ser su San Valentín este <b>${PERSONALIZA.fecha}</b>.<br>
+      Prometo: risas, abrazo largo, y un plan bonito (sin estrés). 😌
+    `;
+
+    const box = document.querySelector(".finalBox");
+    box.innerHTML = `
+      <h2 style="margin:0 0 8px;font-size:18px;">Final feliz 💞</h2>
+      <p style="margin:0;color:var(--muted);line-height:1.65">${finalText}</p>
+      <div class="btnrow" style="margin-top:14px">
+        <button class="primary" id="replay">Jugar otra vez ↺</button>
+      </div>
+    `;
+    document.getElementById("replay").addEventListener("click", ()=> location.reload());
+  });
+
+  // Init
+  checkPuzzle7();
+  setScene(0);
+</script>
+</body>
+</html>
